@@ -1,0 +1,19 @@
+# 원본 데이터는 저장소에 올리지 않는다 (공개 대상은 docs/ 뿐)
+데이터/
+
+# 비밀값 파일
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# 파이썬 부산물
+__pycache__/
+*.pyc
+
+# 엑셀 임시 파일, OS 파일
+~$*.xlsx
+Thumbs.db
+desktop.ini
+.DS_Store
