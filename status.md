@@ -10,7 +10,7 @@
 | 3 | HTML 생성 | 완료 | `docs/index.html` 11KB 단일 파일. 외부 참조(http, script, link, src) 0건. Edge 헤드리스로 라이트·다크 화면 확인 |
 | 4 | 검산 | 완료 | `도구/check_dashboard.py` 로 독립 재계산. 11-01 ~ 11-24 전 날짜 20개 항목 모두 일치 |
 | 5 | git 초기화와 첫 커밋 | 완료 | 커밋 805c6f1, 8개 파일. 작성자는 GitHub 가림 이메일 사용. 비밀값 점검 통과 |
-| 6 | GitHub Pages 공개 | 진행 중 | 비공개 저장소 생성·push 완료: https://github.com/ccj77777777-tech/production-quality-dashboard . Pages를 켜려면 공개 전환 확인 필요 |
+| 6 | GitHub Pages 공개 | 완료 | 사용자 확인 후 저장소를 public으로 전환하고 Pages(main /docs)를 켬. https://ccj77777777-tech.github.io/production-quality-dashboard/ 접속 200, 공개본 = 커밋본. 데이터/ 와 루트 문서는 Pages 주소에서 404 |
 
 ## 결정 기록
 - 2026-12-14: 사용자가 결정 필요 항목을 Claude에게 맡김 → prd 6.2 표 1~8번으로 확정
@@ -42,6 +42,15 @@
 - 검산 중 고친 것: 이상값이 없는 날에도 '0건' 경고 띠를 찾던 검산 스크립트의 버그(대시보드 쪽은 정상)
 - 실행: `python -P 도구/check_dashboard.py 2026-11-24`
 
+## 6단계 결과
+- 저장소: https://github.com/ccj77777777-tech/production-quality-dashboard (public)
+- 대시보드: https://ccj77777777-tech.github.io/production-quality-dashboard/
+- 첫 Pages 빌드는 바로 뒤에 시작된 빌드에 밀려 취소됐고, 두 번째 빌드가 성공함
+
+## 대시보드를 갱신하는 방법
+1. `python -P 도구/make_dashboard.py YYYY-MM-DD`
+2. `python -P 도구/check_dashboard.py YYYY-MM-DD` → "통과" 확인
+3. `git add docs/index.html` → `git commit` → `git push` (1~2분 뒤 Pages에 반영)
+
 ## 다음 할 일
-- 6단계: 사용자가 공개 전환과 가상 데이터임을 확인하면 → 저장소를 public으로 바꾸고 → Pages(main /docs)를 켜고 → 접속 확인
-- 이 status.md 변경은 아직 커밋하지 않음(다음 커밋에 포함)
+- 계획한 6단계를 모두 마침
