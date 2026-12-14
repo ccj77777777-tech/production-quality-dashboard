@@ -9,8 +9,8 @@
 | 2 | 집계 | 완료 | `도구/make_dashboard.py` 에 읽기·이상값 판정·집계·콘솔 출력 구현. 11-24 결과는 아래 표 참고 |
 | 3 | HTML 생성 | 완료 | `docs/index.html` 11KB 단일 파일. 외부 참조(http, script, link, src) 0건. Edge 헤드리스로 라이트·다크 화면 확인 |
 | 4 | 검산 | 완료 | `도구/check_dashboard.py` 로 독립 재계산. 11-01 ~ 11-24 전 날짜 20개 항목 모두 일치 |
-| 5 | git 초기화와 첫 커밋 | 진행 중 | .gitignore 작성(.env·키 파일 포함), git init(main), 8개 파일 스테이징, 비밀값 점검 통과. git 2.56.1, gh 2.106.1 설치 확인. 남은 일: git 작성자 설정, gh 로그인 |
-| 6 | GitHub Pages 공개 | 대기 | |
+| 5 | git 초기화와 첫 커밋 | 완료 | 커밋 805c6f1, 8개 파일. 작성자는 GitHub 가림 이메일 사용. 비밀값 점검 통과 |
+| 6 | GitHub Pages 공개 | 진행 중 | 비공개 저장소 생성·push 완료: https://github.com/ccj77777777-tech/production-quality-dashboard . Pages를 켜려면 공개 전환 확인 필요 |
 
 ## 결정 기록
 - 2026-12-14: 사용자가 결정 필요 항목을 Claude에게 맡김 → prd 6.2 표 1~8번으로 확정
@@ -43,4 +43,5 @@
 - 실행: `python -P 도구/check_dashboard.py 2026-11-24`
 
 ## 다음 할 일
-- 5단계: `.gitignore`(데이터/) 작성 → `git init` → 커밋 전에 데이터/ 제외와 비밀값 없음 확인 → 첫 커밋
+- 6단계: 사용자가 공개 전환과 가상 데이터임을 확인하면 → 저장소를 public으로 바꾸고 → Pages(main /docs)를 켜고 → 접속 확인
+- 이 status.md 변경은 아직 커밋하지 않음(다음 커밋에 포함)
